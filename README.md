@@ -1,20 +1,28 @@
-# Fatora: Invoice & Client Tracker (sample project)
+# Fatora: Invoice & Client Tracker (full-stack sample project)
 
 A sample project, not client work. Demo data only.
 
-Next.js 15 (App Router) + TypeScript, Tailwind CSS v4, shadcn/ui-style components (Radix), react-hook-form + Zod, next-intl (English and Arabic RTL), next-themes (light/dark), jsPDF for PDF export. Data is a local JSON file store (`data/db.json`, seeded on first run).
+**Live demo:** https://ahmed-hussien-samples.github.io/fatora-invoice-tracker/
+**API:** https://fatora-api.ahmed-hussien-portfolio-587.workers.dev/api/health
+
+## Stack
+- **Frontend** (`web/`): React 19 + Vite + TypeScript, Tailwind CSS v4, shadcn/ui-style components (Radix), react-hook-form + Zod, React Router, English and Arabic (RTL), light and dark mode, jsPDF export.
+- **Backend** (`api/`): Hono REST API on Cloudflare Workers, Zod validation, Neon serverless Postgres (tables: workspaces, clients, invoices, invoice_items).
+- The frontend is a static site on GitHub Pages and talks to the API over HTTPS (CORS limited to the demo origin).
+
+## How the demo works
+Every browser gets its own anonymous workspace (a random ID stored in localStorage, sent as `X-Workspace`). The first visit seeds it with sample clients and invoices in Postgres. Changes persist across reloads on the same browser and are invisible to other visitors. There are no accounts, so do not enter real data.
 
 ## Features
-- Create, edit, delete clients
-- Build invoices with line items, tax, live totals
-- Draft / Sent / Paid, with Overdue computed from due date
-- Dashboard: outstanding, overdue, paid this month, 6-month revenue
-- Export invoice as PDF (English layout)
-- English + Arabic (RTL), light + dark mode
+Clients CRUD, invoices with line items and tax, Draft / Sent / Paid with Overdue computed from the due date, dashboard (outstanding, overdue, paid this month, 6-month revenue), PDF export (English layout).
 
-## Run
-    npm install
-    npm run dev      # http://localhost:3000/en or /ar
+## Run locally
+    cd api && npm install && DATABASE_URL=postgres://... ADMIN_KEY=dev npm run dev   # http://localhost:8787
+    curl -X POST localhost:8787/api/migrate -H 'X-Admin: dev'                        # create tables once
+    cd web && npm install && VITE_API_URL=http://localhost:8787 npm run dev          # http://localhost:5173
 
-## Free hosting note
-The JSON store writes to disk, so it suits local use. For Vercel's free tier, swap `lib/store.ts` for a free Postgres/SQLite (Turso, Neon) or keep it as a read-only demo.
+## Deploy
+- API: `cd api && wrangler secret put DATABASE_URL && wrangler secret put ADMIN_KEY && wrangler deploy`
+- Web: `cd web && VITE_BASE=/fatora-invoice-tracker/ VITE_API_URL=<api url> npm run build`, then publish `dist/` (copy `index.html` to `404.html` for client-side routes).
+
+The earlier Next.js version (local JSON store) is in the git history at commit 4712f1b.
