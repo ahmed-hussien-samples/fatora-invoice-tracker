@@ -1,4 +1,6 @@
-import {notFound} from 'next/navigation';
+'use client';
+
+import {notFound, useSearchParams} from 'next/navigation';
 import {useLocale, useTranslations} from 'next-intl';
 import {Mail, MapPin, Pencil, Phone, StickyNote} from 'lucide-react';
 import {Link} from '@/i18n/navigation';
@@ -17,14 +19,9 @@ import {
 } from '@/lib/utils';
 import type {Client} from '@/lib/types';
 
-export const dynamic = 'force-dynamic';
 
-export default async function ClientDetailPage({
-  params
-}: {
-  params: Promise<{id: string}>;
-}) {
-  const {id} = await params;
+export default function ClientDetailPage() {
+  const id = useSearchParams().get('id') ?? '';
   const client = getClient(id);
   if (!client) notFound();
 
@@ -57,7 +54,7 @@ function ClientDetail({client}: {client: Client}) {
         actions={
           <>
             <Button asChild variant="outline">
-              <Link href={`/clients/${client.id}/edit`}>
+              <Link href={`/clients/edit?id=${client.id}`}>
                 <Pencil /> {t('common.edit')}
               </Link>
             </Button>

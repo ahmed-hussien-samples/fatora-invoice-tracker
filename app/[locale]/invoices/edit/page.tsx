@@ -1,17 +1,14 @@
-import {notFound} from 'next/navigation';
+'use client';
+
+import {notFound, useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import {PageHeader} from '@/components/page-header';
 import {InvoiceForm} from '@/components/invoice-form';
 import {getClients, getInvoice} from '@/lib/store';
 
-export const dynamic = 'force-dynamic';
 
-export default async function EditInvoicePage({
-  params
-}: {
-  params: Promise<{id: string}>;
-}) {
-  const {id} = await params;
+export default function EditInvoicePage() {
+  const id = useSearchParams().get('id') ?? '';
   const invoice = getInvoice(id);
   if (!invoice) notFound();
 

@@ -1,3 +1,5 @@
+'use client';
+
 import {useLocale, useTranslations} from 'next-intl';
 import {
   AlertTriangle,
@@ -27,7 +29,6 @@ import {
 } from '@/lib/utils';
 import type {Client} from '@/lib/types';
 
-export const dynamic = 'force-dynamic';
 
 export default function DashboardPage() {
   const t = useTranslations();
@@ -174,7 +175,7 @@ export default function DashboardPage() {
                 return (
                   <Link
                     key={x.invoice.id}
-                    href={`/invoices/${x.invoice.id}`}
+                    href={`/invoices/view?id=${x.invoice.id}`}
                     className="flex items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-muted"
                   >
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">

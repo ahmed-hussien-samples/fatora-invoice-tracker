@@ -181,7 +181,7 @@ export function InvoiceDetailActions({
   return (
     <div className="flex flex-wrap items-center gap-2">
       <Button asChild variant="outline" size="sm">
-        <Link href={`/invoices/${invoice.id}/edit`}>
+        <Link href={`/invoices/edit?id=${invoice.id}`}>
           <Pencil /> {t('common.edit')}
         </Link>
       </Button>

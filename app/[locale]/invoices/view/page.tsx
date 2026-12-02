@@ -1,4 +1,6 @@
-import {notFound} from 'next/navigation';
+'use client';
+
+import {notFound, useSearchParams} from 'next/navigation';
 import {useLocale, useTranslations} from 'next-intl';
 import {ReceiptText} from 'lucide-react';
 import {Card, CardContent} from '@/components/ui/card';
@@ -18,14 +20,9 @@ import {getClient, getInvoice} from '@/lib/store';
 import {formatCurrency, formatDate, invoiceStatus, invoiceTotals} from '@/lib/utils';
 import type {Client, Invoice} from '@/lib/types';
 
-export const dynamic = 'force-dynamic';
 
-export default async function InvoiceDetailPage({
-  params
-}: {
-  params: Promise<{id: string}>;
-}) {
-  const {id} = await params;
+export default function InvoiceDetailPage() {
+  const id = useSearchParams().get('id') ?? '';
   const invoice = getInvoice(id);
   if (!invoice) notFound();
   const client = getClient(invoice.clientId) ?? null;

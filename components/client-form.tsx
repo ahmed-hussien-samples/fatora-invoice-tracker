@@ -61,7 +61,7 @@ export function ClientForm({
         ? await updateClient(clientId, values, messages)
         : await createClient(values, messages);
       if (result.ok) {
-        router.push(`/clients/${result.id}`);
+        router.push(`/clients/view?id=${result.id}`);
         router.refresh();
       }
     });

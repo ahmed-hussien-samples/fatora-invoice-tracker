@@ -1,3 +1,6 @@
+'use client';
+
+import {useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import {Users} from 'lucide-react';
 import {PageHeader} from '@/components/page-header';
@@ -6,14 +9,9 @@ import {EmptyState} from '@/components/empty-state';
 import {Card} from '@/components/ui/card';
 import {getClients} from '@/lib/store';
 
-export const dynamic = 'force-dynamic';
 
-export default async function NewInvoicePage({
-  searchParams
-}: {
-  searchParams: Promise<{client?: string}>;
-}) {
-  const {client: presetClientId} = await searchParams;
+export default function NewInvoicePage() {
+  const presetClientId = useSearchParams().get('client') ?? undefined;
   const clients = getClients();
 
   return (

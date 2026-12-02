@@ -1,3 +1,5 @@
+'use client';
+
 import {useTranslations} from 'next-intl';
 import {useMemo} from 'react';
 import {Plus} from 'lucide-react';
@@ -10,7 +12,6 @@ import {getClients, getInvoices} from '@/lib/store';
 import {invoiceStatus} from '@/lib/utils';
 import type {Client, InvoiceStatus} from '@/lib/types';
 
-export const dynamic = 'force-dynamic';
 
 export default function InvoicesPage() {
   const t = useTranslations();

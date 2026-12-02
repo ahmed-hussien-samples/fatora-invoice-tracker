@@ -1,3 +1,5 @@
+'use client';
+
 import {useTranslations} from 'next-intl';
 import {Plus} from 'lucide-react';
 import {Link} from '@/i18n/navigation';
@@ -6,7 +8,6 @@ import {PageHeader} from '@/components/page-header';
 import {ClientsTable} from '@/components/clients-table';
 import {getClients, getInvoices} from '@/lib/store';
 
-export const dynamic = 'force-dynamic';
 
 export default function ClientsPage() {
   const t = useTranslations('clients');

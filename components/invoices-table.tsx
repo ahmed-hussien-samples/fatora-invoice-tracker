@@ -67,7 +67,7 @@ export function InvoicesTable({
               <TableRow key={invoice.id}>
                 <TableCell>
                   <Link
-                    href={`/invoices/${invoice.id}`}
+                    href={`/invoices/view?id=${invoice.id}`}
                     className="whitespace-nowrap font-medium text-primary hover:underline"
                   >
                     {invoice.number}
@@ -79,7 +79,7 @@ export function InvoicesTable({
                 <TableCell>
                   {client ? (
                     <Link
-                      href={`/clients/${client.id}`}
+                      href={`/clients/view?id=${client.id}`}
                       className="hover:underline"
                     >
                       <span className="block font-medium">{client.name}</span>

@@ -44,12 +44,12 @@ export function InvoiceRowActions({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem asChild>
-          <Link href={`/invoices/${invoiceId}`}>
+          <Link href={`/invoices/view?id=${invoiceId}`}>
             <Check /> {t('common.view')}
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <Link href={`/invoices/${invoiceId}/edit`}>
+          <Link href={`/invoices/edit?id=${invoiceId}`}>
             <Pencil /> {t('common.edit')}
           </Link>
         </DropdownMenuItem>

@@ -35,12 +35,12 @@ export function ClientRowActions({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem asChild>
-          <Link href={`/clients/${clientId}`}>
+          <Link href={`/clients/view?id=${clientId}`}>
             <Eye /> {t('common.view')}
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <Link href={`/clients/${clientId}/edit`}>
+          <Link href={`/clients/edit?id=${clientId}`}>
             <Pencil /> {t('common.edit')}
           </Link>
         </DropdownMenuItem>

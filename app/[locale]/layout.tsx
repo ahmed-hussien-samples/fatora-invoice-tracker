@@ -1,10 +1,11 @@
 import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
 import {NextIntlClientProvider, hasLocale} from 'next-intl';
-import {getMessages, getTranslations} from 'next-intl/server';
+import {getMessages, setRequestLocale, getTranslations} from 'next-intl/server';
 import {Inter, Cairo} from 'next/font/google';
 import {routing} from '@/i18n/routing';
 import {ThemeProvider} from '@/components/theme-provider';
+import {ClientGate} from '@/components/client-gate';
 import {AppShell} from '@/components/app-shell';
 import '../globals.css';
 
@@ -45,6 +46,7 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
+  setRequestLocale(locale);
   const messages = await getMessages();
 
   return (
@@ -53,6 +55,10 @@ export default async function LocaleLayout({
       dir={locale === 'ar' ? 'rtl' : 'ltr'}
       suppressHydrationWarning
     >
+      <head>
+        <link rel="stylesheet" href="/fatora-invoice-tracker/motion.css" />
+        <script defer src="/fatora-invoice-tracker/motion.js" />
+      </head>
       <body className={`${inter.variable} ${cairo.variable} antialiased`}>
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider
@@ -61,7 +67,7 @@ export default async function LocaleLayout({
             enableSystem
             disableTransitionOnChange
           >
-            <AppShell>{children}</AppShell>
+            <AppShell><ClientGate>{children}</ClientGate></AppShell>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

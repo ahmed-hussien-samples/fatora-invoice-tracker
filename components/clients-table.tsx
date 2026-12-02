@@ -76,7 +76,7 @@ export function ClientsTable({
               <TableRow key={client.id}>
                 <TableCell>
                   <Link
-                    href={`/clients/${client.id}`}
+                    href={`/clients/view?id=${client.id}`}
                     className="hover:underline"
                   >
                     <span className="block font-medium">{client.name}</span>

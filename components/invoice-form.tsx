@@ -92,7 +92,7 @@ export function InvoiceForm({
         ? await updateInvoice(invoiceId, values, messages)
         : await createInvoice(values, messages);
       if (result.ok) {
-        router.push(`/invoices/${result.id}`);
+        router.push(`/invoices/view?id=${result.id}`);
         router.refresh();
       }
     });

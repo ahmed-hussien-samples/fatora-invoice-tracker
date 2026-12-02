@@ -1,17 +1,7 @@
-import 'server-only';
-import fs from 'node:fs';
-import path from 'node:path';
 import type {Client, Database, Invoice} from './types';
 
-// On serverless hosts the project folder is read-only, so the demo data
-// lives in the temp folder there (it resets when the instance restarts).
-const isServerless = Boolean(process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.VERCEL);
-const DATA_DIR = process.env.DATA_DIR
-  ? process.env.DATA_DIR
-  : isServerless
-    ? path.join('/tmp', 'invoice-tracker-data')
-    : path.join(process.cwd(), 'data');
-const DB_PATH = path.join(DATA_DIR, 'db.json');
+// Demo storage: data lives in this browser (localStorage). Nothing is sent anywhere.
+const KEY = 'fatora-demo-db-v1';
 
 function isoDaysAgo(days: number): string {
   const d = new Date();
@@ -274,18 +264,24 @@ function seed(): Database {
 }
 
 export function readDb(): Database {
-  if (!fs.existsSync(DB_PATH)) {
-    fs.mkdirSync(DATA_DIR, {recursive: true});
-    const db = seed();
-    fs.writeFileSync(DB_PATH, JSON.stringify(db, null, 2));
-    return db;
-  }
-  return JSON.parse(fs.readFileSync(DB_PATH, 'utf8')) as Database;
+  if (typeof window === 'undefined') return seed();
+  try {
+    const raw = window.localStorage.getItem(KEY);
+    if (raw) return JSON.parse(raw) as Database;
+  } catch {}
+  const db = seed();
+  try { window.localStorage.setItem(KEY, JSON.stringify(db)); } catch {}
+  return db;
 }
 
 export function writeDb(db: Database) {
-  fs.mkdirSync(DATA_DIR, {recursive: true});
-  fs.writeFileSync(DB_PATH, JSON.stringify(db, null, 2));
+  try { window.localStorage.setItem(KEY, JSON.stringify(db)); } catch {}
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event('fatora-db'));
+}
+
+export function resetDb() {
+  try { window.localStorage.removeItem(KEY); } catch {}
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event('fatora-db'));
 }
 
 export function getClients(): Client[] {

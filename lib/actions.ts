@@ -1,6 +1,3 @@
-'use server';
-
-import {revalidatePath} from 'next/cache';
 import {clientSchema, invoiceSchema} from './schemas';
 import type {ValidationMessages} from './schemas';
 import {readDb, writeDb, getInvoice} from './store';
@@ -12,7 +9,7 @@ export type ActionResult =
   | {ok: false; error: string};
 
 function refresh() {
-  revalidatePath('/', 'layout');
+  /* client store: the shell re-reads on the db event */
 }
 
 export async function createClient(
